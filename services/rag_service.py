@@ -131,7 +131,7 @@ class RAGServiceV2:
         
         return results
     
-    def generate_response_ollama(self, query, category, relevant_faqs):
+    def generate_response_ollama(self, query, category, relevant_faqs, priority=None, sentiment=None):
         """
         Generate response using Ollama with retrieved context
         
@@ -139,6 +139,8 @@ class RAGServiceV2:
             query: User query
             category: Predicted category
             relevant_faqs: List of relevant FAQ dictionaries
+            priority: Ticket priority level (optional)
+            sentiment: User sentiment analysis (optional)
         
         Returns:
             Generated response string
@@ -149,13 +151,20 @@ class RAGServiceV2:
             context += f"{i}. Q: {faq['question']}\n"
             context += f"   A: {faq['answer']}\n\n"
         
+        # Build additional context based on priority and sentiment
+        additional_context = ""
+        if priority:
+            additional_context += f"Ticket Priority: {priority}\n"
+        if sentiment:
+            additional_context += f"User Sentiment: {sentiment}\n"
+        
         # Create prompt for Ollama
         prompt = f"""You are a helpful customer support assistant. Based on the following FAQs and the user's question, provide a helpful, concise response.
 
 {context}
-
 Category: {category}
-User Question: {query}
+{additional_context}
+User Question: {query}"
 
 Provide a direct, helpful answer based on the FAQs above. If the FAQs don't fully answer the question, provide general guidance. Keep the response concise (2-3 sentences).
 
@@ -182,13 +191,15 @@ Response:"""
                 return f"Based on your issue: {relevant_faqs[0][0]['answer']}"
             return "I apologize, but I'm having trouble generating a response. Please contact support directly."
     
-    def rag_response(self, query, category, use_ollama=True, top_k=3):
+    def rag_response(self, query, category, priority=None, sentiment=None, use_ollama=True, top_k=3):
         """
         Main RAG pipeline: Retrieve + Generate
         
         Args:
             query: User query text
             category: Predicted category from ML model
+            priority: Ticket priority level (optional)
+            sentiment: User sentiment analysis (optional)
             use_ollama: Whether to use Ollama for generation
             top_k: Number of FAQs to retrieve
         
@@ -204,7 +215,7 @@ Response:"""
         # Step 2: Generate response
         if use_ollama:
             # Use Ollama to generate contextual response
-            return self.generate_response_ollama(query, category, relevant_faqs)
+            return self.generate_response_ollama(query, category, relevant_faqs, priority, sentiment)
         else:
             # Simple fallback: return top FAQ answer
             top_faq = relevant_faqs[0][0]
@@ -235,26 +246,33 @@ Response:"""
 _rag_system = None
 
 def get_rag_system(rebuild=False):
-    """Get or create RAG system instance"""
+    """Get or create RAG system instance (lazy initialization)"""
     global _rag_system
     if _rag_system is None or rebuild:
-        _rag_system = RAGServiceV2(rebuild_index=rebuild)
+        try:
+            _rag_system = RAGServiceV2(rebuild_index=rebuild)
+        except Exception as e:
+            print(f"Warning: Failed to initialize RAG system: {e}")
+            print("RAG functionality will not be available.")
+            raise
     return _rag_system
 
 
-def rag_response(text, category):
+def rag_response(text, category, priority=None, sentiment=None):
     """
     Backward-compatible function for existing code
     
     Args:
         text: Query text
         category: Predicted category
+        priority: Predicted priority (optional)
+        sentiment: Predicted sentiment (optional)
     
     Returns:
         Generated response
     """
     rag_system = get_rag_system()
-    return rag_system.rag_response(text, category, use_ollama=True, top_k=3)
+    return rag_system.rag_response(text, category, priority=priority, sentiment=sentiment, use_ollama=True, top_k=3)
 
 
 if __name__ == "__main__":

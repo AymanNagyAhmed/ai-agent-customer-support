@@ -1,0 +1,49 @@
+======================================
+SETUP & RUN COMMANDS
+======================================
+
+1. ACTIVATE VIRTUAL ENVIRONMENT (Windows PowerShell):
+   ./env\Scripts\Activate.ps1
+
+2. OR ACTIVATE VIRTUAL ENVIRONMENT (Windows CMD):
+   ./env\Scripts/ctivate.bat
+
+3. OR ACTIVATE VIRTUAL ENVIRONMENT (Git Bash/MINGW):
+   source venv/Scripts/activate
+
+4. INSTALL DEPENDENCIES:
+   pip install -r requirements.txt
+
+5. ENSURE OLLAMA IS RUNNING (in separate terminal):
+   ollama serve
+
+6. RUN THE APPLICATION:
+   uvicorn app:app --reload
+
+======================================
+USEFUL URLS
+======================================
+API Documentation (Swagger UI):
+   http://localhost:8000/docs
+   http://127.0.0.1:8000/docs
+
+API Health Check:
+   http://localhost:8000/health
+
+Post to /ticket endpoint:
+   POST http://localhost:8000/ticket
+
+Example payload:
+{
+  "title": "Cannot login",
+  "description": "I forgot my password and can't reset it"
+}
+
+======================================
+NOTES
+======================================
+- The venv is already configured with Python 3.14
+- All ML models are pre-trained and stored in /models folder
+- RAG system uses FAISS for semantic search and Ollama for LLM generation
+- Scikit-learn version mismatch warnings are safe to ignore
+- All dependencies are installed in requirements.txt
