@@ -1,0 +1,23 @@
+# Download / Pull a Model
+# Recommended: LLaMA 3.2 (~2GB)
+
+ollama pull llama3.2
+
+# Alternatives:
+ollama pull phi       # Smaller, faster (~1.6GB)
+ollama pull mistral   # Balanced (~4GB)
+ollama pull llama2    # Larger, higher quality (~7GB)
+
+
+# Verify Installed Models
+ollama list
+
+
+
+# Run the Model
+ollama run llama3.2
+
+
+# open (base) C:\Users\desha>jupyter notebook
+
+(base) C:\Users\desha> jupyter notebook

@@ -1,0 +1,29 @@
+
+######################## Pseudo-Flow
+
+
+Receive ticket
+↓
+Call ML service (fake)
+↓
+Call NLP service (fake)
+↓
+Call RAG service (fake)
+↓
+Assemble response
+↓
+Return to user
+
+####################### app.py logic
+
+POST /submit_ticket
+|
+|-- receive title, description
+|
+|-- category, priority = ml_service.analyze()
+|
+|-- sentiment = nlp_service.analyze()
+|
+|-- solution = rag_service.generate()
+|
+|-- return unified response

@@ -1,0 +1,38 @@
+C:\Users\desha>d:
+
+D:\>cd "D:\Machine Learning Camp\Customer_Support_V1"
+
+D:\Machine Learning Camp\Customer_Support_V1>python -m venv venv
+
+D:\Machine Learning Camp\Customer_Support_V1>venv\Scripts\activate
+
+(venv) D:\Machine Learning Camp\Customer_Support_V1>pip install -r requirements.txt
+Collecting........
+
+D:\Machine Learning Camp\Customer_Support_V0>uvicorn app:app --reload
+
+
+#### Opend Swagger
+http://127.0.0.1:8000/docs
+
+#### press on try out and then add:
+{
+  "title": "Account Settings",
+  "description": "What's the difference between deactivating and deleting my account?"
+}
+
+
+
+############ User Interface
+C:\Users\desha>d:
+
+D:\>cd "D:\Machine Learning Camp\Customer_Support_V1"
+
+D:\Machine Learning Camp\Customer_Support_V1>venv\Scripts\activate
+
+(venv) D:\Machine Learning Camp\Customer_Support_V1>streamlit run streamlit_app.py
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://10.69.250.52:8501

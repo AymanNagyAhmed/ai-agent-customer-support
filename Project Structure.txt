@@ -1,0 +1,14 @@
+customer-support-ai/
+│
+├── app.py
+├── requirements.txt
+├── services/
+│   ├── ml_service.py
+│   ├── nlp_service.py
+│   └── rag_service.py
+├──  models/
+│   ├── category_model.pkl
+│   ├── priority_model.pkl
+│   └── sentiment_model.pkl
+└── README.md
+                     
