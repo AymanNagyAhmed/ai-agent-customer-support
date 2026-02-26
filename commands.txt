@@ -20,6 +20,9 @@ SETUP & RUN COMMANDS
 6. RUN THE APPLICATION:
    uvicorn app:app --reload
 
+7. RUN THE UI in new terminal:
+   streamlit run streamlit_app.py
+
 ======================================
 USEFUL URLS
 ======================================
